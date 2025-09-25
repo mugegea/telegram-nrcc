@@ -22,6 +22,18 @@ apt update -y
 echo "🔧 安装必要软件包..."
 apt install -y python3 python3-pip python3-venv git curl wget
 
+# 克隆项目
+echo "⬇️ 克隆项目..."
+if [ -d "telegram-nrcc" ]; then
+    echo "🔄 发现现有项目目录，尝试更新..."
+    cd telegram-nrcc
+    git pull || { echo "❌ Git 更新失败，请手动检查。"; exit 1; }
+else
+    echo "⬇️ 克隆项目..."
+    git clone https://github.com/mugegea/telegram-nrcc.git || { echo "❌ Git 克隆失败，请检查网络或仓库地址。"; exit 1; }
+    cd telegram-nrcc
+fi
+
 # 检查Python版本
 PYTHON_VERSION=$(python3 --version | cut -d' ' -f2 | cut -d'.' -f1,2)
 echo "✅ Python版本: $PYTHON_VERSION"
@@ -32,45 +44,58 @@ python3 -m pip install --upgrade pip
 
 # 安装Python依赖
 echo "📚 安装Python依赖..."
-pip3 install python-telegram-bot python-dotenv
+pip3 install -r requirements.txt
 
-# 创建storage目录
-echo "📁 创建存储目录..."
+# 创建storage目录（如果不存在）
+echo "📁 检查存储目录..."
 mkdir -p storage
 
 # 初始化配置文件
 echo "⚙️ 初始化配置文件..."
 
-# 创建空的配置文件
-cat > storage/admin_ids.json << 'EOF'
+# 创建空的配置文件（如果不存在）
+if [ ! -f "storage/admin_ids.json" ]; then
+    cat > storage/admin_ids.json << 'EOF'
 []
 EOF
+fi
 
-cat > storage/bind_channels.json << 'EOF'
+if [ ! -f "storage/bind_channels.json" ]; then
+    cat > storage/bind_channels.json << 'EOF'
 []
 EOF
+fi
 
-cat > storage/backup_channels.json << 'EOF'
+if [ ! -f "storage/backup_channels.json" ]; then
+    cat > storage/backup_channels.json << 'EOF'
 []
 EOF
+fi
 
-cat > storage/bind_channel.txt << 'EOF'
+if [ ! -f "storage/bind_channel.txt" ]; then
+    cat > storage/bind_channel.txt << 'EOF'
 
 EOF
+fi
 
-cat > storage/intro.txt << 'EOF'
+if [ ! -f "storage/intro.txt" ]; then
+    cat > storage/intro.txt << 'EOF'
 欢迎使用 telegram-nrcc 机器人！
 EOF
+fi
 
-cat > storage/force_follow.json << 'EOF'
+if [ ! -f "storage/force_follow.json" ]; then
+    cat > storage/force_follow.json << 'EOF'
 {
   "enabled": false,
   "channel_id": "",
   "channel_username": ""
 }
 EOF
+fi
 
-cat > storage/follow_stats.json << 'EOF'
+if [ ! -f "storage/follow_stats.json" ]; then
+    cat > storage/follow_stats.json << 'EOF'
 {
   "total_follows": 0,
   "today_follows": 0,
@@ -78,14 +103,19 @@ cat > storage/follow_stats.json << 'EOF'
   "follow_records": []
 }
 EOF
+fi
 
-cat > storage/users.json << 'EOF'
+if [ ! -f "storage/users.json" ]; then
+    cat > storage/users.json << 'EOF'
 []
 EOF
+fi
 
-cat > storage/broadcast_history.json << 'EOF'
+if [ ! -f "storage/broadcast_history.json" ]; then
+    cat > storage/broadcast_history.json << 'EOF'
 []
 EOF
+fi
 
 # 设置文件权限
 chmod 755 storage
