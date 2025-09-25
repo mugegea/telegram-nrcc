@@ -66,11 +66,10 @@ if [ ! -f "storage/bind_channels.json" ]; then
 EOF
 fi
 
-if [ ! -f "storage/backup_channels.json" ]; then
-    cat > storage/backup_channels.json << 'EOF'
+# 清理并重新创建backup_channels.json（确保内容干净）
+cat > storage/backup_channels.json << 'EOF'
 []
 EOF
-fi
 
 if [ ! -f "storage/bind_channel.txt" ]; then
     cat > storage/bind_channel.txt << 'EOF'
@@ -78,11 +77,10 @@ if [ ! -f "storage/bind_channel.txt" ]; then
 EOF
 fi
 
-if [ ! -f "storage/intro.txt" ]; then
-    cat > storage/intro.txt << 'EOF'
+# 清理并重新创建intro.txt（确保内容干净）
+cat > storage/intro.txt << 'EOF'
 欢迎使用 telegram-nrcc 机器人！
 EOF
-fi
 
 if [ ! -f "storage/force_follow.json" ]; then
     cat > storage/force_follow.json << 'EOF'

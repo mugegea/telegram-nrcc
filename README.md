@@ -91,6 +91,15 @@ bash install.sh
   cp .env.example .env
   ```
 - 用 `nano .env` 或 `vim .env` 编辑，填写你的 Bot Token、频道ID、Bot用户名。
+- **如果nano显示乱码**，请使用以下命令重新创建：
+  ```bash
+  rm -f .env
+  cat > .env << 'EOF'
+  BOT_TOKEN=你的机器人Token
+  BOT_USERNAME=你的机器人用户名
+  CHANNEL_ID=你的频道ID
+  EOF
+  ```
   - `BOT_TOKEN`：在 [@BotFather](https://t.me/BotFather) 创建机器人后获得。
   - `CHANNEL_ID`：你的频道ID，必须以 `-100` 开头，可用 [@userinfobot](https://t.me/userinfobot) 查询。
   - `BOT_USERNAME`：你的机器人用户名，不带 @。
@@ -231,7 +240,8 @@ python3 -m bot.main
 - **启动报错 `No module named 'bot'`**  
   用 `python3 -m bot.main` 启动，或检查 systemd 配置路径。
 
-- **.env 文件无效**  
+- **.env 文件无效**
+- **.env 文件显示乱码**：使用 `bash fix-env.sh` 修复，或手动重新创建文件  
   必须在项目根目录，内容格式正确。
 
 - **频道ID必须以 `-100` 开头**  
