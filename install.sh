@@ -121,6 +121,22 @@ fi
 chmod 755 storage
 chmod 644 storage/*.json storage/*.txt
 
+# 创建.env.example文件（如果不存在）
+if [ ! -f ".env.example" ]; then
+    cat > .env.example << 'EOF'
+# Telegram Bot Configuration
+BOT_TOKEN=your_bot_token_here
+BOT_USERNAME=your_bot_username_here
+CHANNEL_ID=your_channel_id_here
+
+# Example:
+# BOT_TOKEN=1234567890:ABCdefGHIjklMNOpqrsTUVwxyz
+# BOT_USERNAME=your_bot_name
+# CHANNEL_ID=-1001234567890
+EOF
+    echo "✅ 创建 .env.example 模板文件"
+fi
+
 # 创建systemd服务文件
 echo "🔧 创建systemd服务..."
 cat > /etc/systemd/system/telegram-nrcc-bot.service << 'EOF'
@@ -157,6 +173,14 @@ echo "   nano .env"
 echo "   - BOT_TOKEN: 你的机器人Token"
 echo "   - BOT_USERNAME: 你的机器人用户名"
 echo "   - CHANNEL_ID: 你的频道ID"
+echo ""
+echo "   如果nano显示乱码，请使用以下命令重新创建："
+echo "   rm -f .env"
+echo "   cat > .env << 'EOF'"
+echo "   BOT_TOKEN=你的机器人Token"
+echo "   BOT_USERNAME=你的机器人用户名"
+echo "   CHANNEL_ID=你的频道ID"
+echo "   EOF"
 echo ""
 echo "3. 设置管理员ID："
 echo "   nano storage/admin_ids.json"
