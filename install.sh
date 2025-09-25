@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# tg-nrcc 机器人一键部署脚本
+# telegram-nrcc 机器人一键部署脚本
 # 适用于 Ubuntu 20.04/22.04
 
 set -e
 
-echo "🚀 开始部署 tg-nrcc 机器人..."
+echo "🚀 开始部署 telegram-nrcc 机器人..."
 
 # 检查是否为root用户
 if [ "$EUID" -ne 0 ]; then
@@ -59,7 +59,7 @@ cat > storage/bind_channel.txt << 'EOF'
 EOF
 
 cat > storage/intro.txt << 'EOF'
-欢迎使用 tg-nrcc 机器人！
+欢迎使用 telegram-nrcc 机器人！
 EOF
 
 cat > storage/force_follow.json << 'EOF'
@@ -93,20 +93,20 @@ chmod 644 storage/*.json storage/*.txt
 
 # 创建systemd服务文件
 echo "🔧 创建systemd服务..."
-cat > /etc/systemd/system/tg-nrcc-bot.service << 'EOF'
+cat > /etc/systemd/system/telegram-nrcc-bot.service << 'EOF'
 [Unit]
 Description=Telegram NRCC Bot
 After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=/root/tg-nrcc
+WorkingDirectory=/root/telegram-nrcc
 ExecStart=/usr/bin/python3 -m bot.main
 Restart=always
 RestartSec=10
 User=root
 Environment=PYTHONUNBUFFERED=1
-Environment=PYTHONPATH=/root/tg-nrcc
+Environment=PYTHONPATH=/root/telegram-nrcc
 
 [Install]
 WantedBy=multi-user.target
@@ -133,13 +133,13 @@ echo "   nano storage/admin_ids.json"
 echo "   将你的Telegram ID添加到数组中"
 echo ""
 echo "4. 启动机器人："
-echo "   systemctl enable tg-nrcc-bot"
-echo "   systemctl start tg-nrcc-bot"
+echo "   systemctl enable telegram-nrcc-bot"
+echo "   systemctl start telegram-nrcc-bot"
 echo ""
 echo "5. 查看运行状态："
-echo "   systemctl status tg-nrcc-bot"
+echo "   systemctl status telegram-nrcc-bot"
 echo ""
 echo "6. 查看日志："
-echo "   journalctl -u tg-nrcc-bot -f"
+echo "   journalctl -u telegram-nrcc-bot -f"
 echo ""
 echo "🎉 部署完成！请按照上述步骤配置并启动机器人。"

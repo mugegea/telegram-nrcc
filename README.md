@@ -1,4 +1,4 @@
-# tg-nrcc 资源管理机器人
+# telegram-nrcc 资源管理机器人
 
 ## 项目简介
 
@@ -72,8 +72,8 @@
 ### 2. 下载并进入项目目录
 
 ```bash
-git clone https://github.com/mugegea/tg-nrcc.git
-cd tg-nrcc
+git clone https://github.com/mugegea/telegram-nrcc.git
+cd telegram-nrcc
 ```
 
 ### 3. 运行一键安装脚本
@@ -120,7 +120,7 @@ python3 -m bot.main
 
 ### 7. 配置 systemd 后台守护（可选但推荐）
 
-1. 新建服务文件 `/etc/systemd/system/tg-nrcc-bot.service`，内容如下（请根据实际路径和用户名修改）：
+1. 新建服务文件 `/etc/systemd/system/telegram-nrcc-bot.service`，内容如下（请根据实际路径和用户名修改）：
     ```ini
     [Unit]
     Description=Telegram NRCC Bot
@@ -128,12 +128,12 @@ python3 -m bot.main
 
     [Service]
     Type=simple
-    WorkingDirectory=/root/tg-nrcc
+    WorkingDirectory=/root/telegram-nrcc
     ExecStart=/usr/bin/python3 -m bot.main
     Restart=always
     User=root
     Environment=PYTHONUNBUFFERED=1
-    Environment=PYTHONPATH=/root/tg-nrcc
+    Environment=PYTHONPATH=/root/telegram-nrcc
 
     [Install]
     WantedBy=multi-user.target
@@ -141,12 +141,12 @@ python3 -m bot.main
 2. 启用并启动服务：
     ```bash
     sudo systemctl daemon-reload
-    sudo systemctl enable tg-nrcc-bot
-    sudo systemctl start tg-nrcc-bot
+    sudo systemctl enable telegram-nrcc-bot
+    sudo systemctl start telegram-nrcc-bot
     ```
 3. 查看日志：
     ```bash
-    sudo journalctl -u tg-nrcc-bot -f
+    sudo journalctl -u telegram-nrcc-bot -f
     ```
 
 ---
@@ -249,16 +249,16 @@ python3 -m bot.main
 
 ```bash
 # 查看状态
-sudo systemctl status tg-nrcc-bot
+sudo systemctl status telegram-nrcc-bot
 
 # 重启服务
-sudo systemctl restart tg-nrcc-bot
+sudo systemctl restart telegram-nrcc-bot
 
 # 停止服务
-sudo systemctl stop tg-nrcc-bot
+sudo systemctl stop telegram-nrcc-bot
 
 # 查看日志
-sudo journalctl -u tg-nrcc-bot -f
+sudo journalctl -u telegram-nrcc-bot -f
 ```
 
 ---
