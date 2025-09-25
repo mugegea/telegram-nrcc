@@ -279,6 +279,7 @@ sudo journalctl -u telegram-nrcc-bot -f
 
 **联系方式：**
 - 📱 Telegram: [@bengege](https://t.me/bengege)
+- 📚 项目地址: https://github.com/mugegea/telegram-nrcc
 
 ---
 

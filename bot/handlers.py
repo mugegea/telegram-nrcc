@@ -304,7 +304,7 @@ async def start_handler(update: Update, context):
             await update.message.reply_text("资源未找到或链接已失效。")
     else:
         await update.message.reply_text(
-            f"欢迎！请发送任意内容，发送多条后点击下方\"完成\"按钮，我会帮你生成访问链接并备份到频道。\n\n{get_intro()}"
+            f"欢迎！请发送任意内容，发送多条后点击下方\"完成\"按钮，我会帮你生成访问链接并备份到频道。\n\n{get_intro()}\n\n📝 作者: @bengege\n🔗 联系方式: https://t.me/bengege"
         )
 
 async def help_handler(update: Update, context):
@@ -319,7 +319,11 @@ async def help_handler(update: Update, context):
         "/help - 显示帮助和功能说明\n"
         "/intro - 查看机器人介绍\n"
         "/setintro <内容> - 设置机器人介绍（仅管理员）\n"
-        "发送内容+点击\"完成\" - 生成合并内容的访问链接"
+        "发送内容+点击\"完成\" - 生成合并内容的访问链接\n"
+        "\n【作者信息】\n"
+        "📝 作者: @bengege\n"
+        "🔗 联系方式: https://t.me/bengege\n"
+        "📚 项目地址: https://github.com/mugegea/telegram-nrcc"
     )
     await update.message.reply_text(help_text)
 
